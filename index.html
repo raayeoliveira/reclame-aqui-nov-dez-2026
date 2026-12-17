@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reclame Aqui nov–dez 2026</title>
+<style>
+:root{
+  color-scheme:light;
+  --font-family:'Helvetica Neue',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  --cores-azul-50:#F0F2FA;--cores-azul-100:#DBEAFE;--cores-azul-300:#8EC5FF;--cores-azul-600:#0055FF;--cores-azul-800:#193CB8;
+  --cores-cinza-50:#F3F3F5;--cores-cinza-100:#E6E7EA;--cores-cinza-200:#CECFD6;--cores-cinza-300:#B5B7C1;--cores-cinza-400:#9C9FAD;
+  --cores-cinza-600:#6B6E84;--cores-cinza-800:#393E5B;--cores-cinza-950:#141A3C;
+  --cores-base-white:#FFFFFF;--cores-base-black:#080E32;
+  --cores-vermelho-50:#FEF2F2;--cores-vermelho-700:#C10007;
+  --cores-laranja-50:#FFF7ED;--cores-laranja-400:#FF8904;--cores-laranja-800:#9F2D00;
+  --cores-esmeralda-50:#ECFDF5;--cores-esmeralda-600:#059669;--cores-esmeralda-800:#065F46;
+  --primary:var(--cores-azul-600);--primary-foreground:var(--cores-base-white);
+  --secondary:var(--cores-azul-50);
+  --background:var(--cores-base-white);--foreground:var(--cores-base-black);
+  --card:var(--cores-base-white);--muted:var(--cores-cinza-100);--muted-foreground:var(--cores-cinza-600);
+  --border:var(--cores-cinza-100);--destructive:var(--cores-vermelho-700);
+  --elevation-sm:0 1px 2px rgba(0,0,0,0.20),0 0.1px 0.3px rgba(0,0,0,0.10);
+  --radius-lg:8px;--radius-xl:12px;--radius-full:9999px;
+  --letter-spacing-default:0.02em;
+  /* setores e etapas (sempre via token) */
+  --s-hosp:var(--cores-azul-600);--s-prop:var(--cores-laranja-400);--s-impl:var(--cores-esmeralda-600);--s-out:var(--cores-cinza-400);
+  --st-1:var(--cores-azul-300);--st-2:var(--cores-azul-800);--st-3:var(--cores-laranja-400);
+}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:var(--font-family);color:var(--foreground);background:var(--background);letter-spacing:var(--letter-spacing-default);-webkit-font-smoothing:antialiased}
+body{font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 16px 64px;display:grid;gap:56px}
+@media(min-width:768px){.wrap{padding:48px 32px 72px}}
+h1,h2,h3{margin:0;letter-spacing:var(--letter-spacing-default);text-wrap:balance}
+h1{font-size:30px;font-weight:700;line-height:1.15}
+@media(min-width:768px){h1{font-size:48px;line-height:1.1}}
+h2{font-size:24px;font-weight:700;line-height:1.2}
+h3{font-size:18px;font-weight:500;line-height:1.3}
+p{margin:0;max-width:72ch}
+.kicker{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;color:var(--primary)}
+.sec{display:grid;gap:16px;min-width:0}
+.lead{font-size:18px;font-weight:500;color:var(--muted-foreground)}
+.note{font-size:14px;color:var(--muted-foreground)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--elevation-sm);padding:20px;min-width:0}
+.sector{background:var(--muted);border:1px solid var(--border);border-radius:var(--radius-xl);padding:20px;display:grid;gap:12px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{display:grid;gap:2px;align-content:start}
+.tile .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile .k{font-size:14px;font-weight:500}
+.tile .d{font-size:12px;color:var(--muted-foreground)}
+.v.bad{color:var(--destructive)}
+.decisions{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.decisions li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--border)}
+.decisions li:first-child{border-top:0;padding-top:0}
+.decisions li:last-child{padding-bottom:0}
+.decisions b{font-weight:700}
+.num-pill{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:var(--radius-full);background:var(--primary);color:var(--primary-foreground);font-size:14px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid2>*{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted-foreground);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;min-width:600px;width:100%;height:auto}
+.chart svg text{fill:var(--muted-foreground);font-family:var(--font-family);font-size:12px;letter-spacing:0.02em}
+.chart svg .num{fill:var(--foreground);font-weight:500}
+.tscroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--elevation-sm)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--muted-foreground);background:var(--secondary);position:sticky;top:0;z-index:1}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.tot td{font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:var(--radius-full);border:1px solid var(--border);white-space:nowrap;color:var(--muted-foreground)}
+.pill.good{color:var(--cores-esmeralda-800);background:var(--cores-esmeralda-50);border-color:var(--cores-esmeralda-50)}
+.pill.bad{color:var(--destructive);background:var(--cores-vermelho-50);border-color:var(--cores-vermelho-50)}
+.pill.warn{color:var(--cores-laranja-800);background:var(--cores-laranja-50);border-color:var(--cores-laranja-50)}
+.pill.vig{color:var(--primary-foreground);background:var(--primary);border-color:var(--primary)}
+.pill.prop{color:var(--primary);background:var(--secondary);border-color:var(--primary)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-size:14px;font-weight:500;letter-spacing:var(--letter-spacing-default);padding:6px 16px;border-radius:var(--radius-full);border:1.5px solid var(--border);background:var(--card);color:var(--muted-foreground);cursor:pointer;transition:opacity .15s}
+.filters button:hover{opacity:.8}
+.filters button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.filters button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 -36px}
+.jump a{font-family:inherit;font-size:14px;font-weight:500;letter-spacing:var(--letter-spacing-default);padding:6px 16px;border-radius:var(--radius-full);border:1.5px solid var(--border);background:var(--card);color:var(--muted-foreground);text-decoration:none;white-space:nowrap;transition:opacity .15s}
+.jump a:hover{opacity:.8}
+.jump a.on{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.jump a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#h-tempo,#h-mot,#h-sla,#h-res,#h-lista{scroll-margin-top:56px}
+.list-plain{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.list-plain li{display:grid;gap:2px;padding-top:12px;border-top:1px solid var(--border)}
+.list-plain li:first-child{border-top:0;padding-top:0}
+.list-plain .ev{font-size:14px;color:var(--muted-foreground)}
+.area-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tl{display:grid;gap:12px;grid-template-columns:1fr;position:relative;padding-left:24px}
+.tl::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--primary)}
+.tl-step{position:relative;display:grid;gap:4px;align-content:start;min-width:0;padding:16px}
+.tl-step::before{content:"";position:absolute;left:-23px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--primary)}
+.tl-step .t{font-size:20px;font-weight:700;color:var(--primary)}
+.tl-step .w{font-size:14px;font-weight:700;line-height:1.3}
+.tl-step .r{font-size:14px;color:var(--muted-foreground)}
+@media(min-width:900px){
+  .tl{grid-template-columns:repeat(6,minmax(0,1fr));padding-left:0;padding-top:28px}
+  .tl::before{left:0;right:0;top:9px;bottom:auto;width:auto;height:2px}
+  .tl-step::before{left:16px;top:-25px}
+}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.tip{position:fixed;pointer-events:none;background:var(--foreground);color:var(--background);font-size:12px;padding:6px 10px;border-radius:var(--radius-lg);box-shadow:var(--elevation-sm);max-width:260px;z-index:20;line-height:1.4}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="sec">
+  <span class="kicker">Reclame Aqui · Seazone · 01/11 a 16/12/2026</span>
+  <h1>Reclamações do Reclame Aqui em novembro e dezembro</h1>
+  <p class="lead">55 reclamações em 46 dias, 72% a mais que em nov–dez/25 (32). O aumento veio de proprietários (2 → 16) e de Implantação (0 → 6). Hóspedes ficaram no patamar de fim de ano (30 → 32).</p>
+  <div class="card" style="display:grid;gap:14px">
+    <h3>Três decisões pedidas à diretoria</h3>
+    <ol class="decisions">
+      <li><span class="num-pill">1</span><span><b>Aprovar os prazos intermediários do SLA.</b> As 6h vigentes passam a ter marcos de 30 min, 1h, 3h, 4h e 5h, com liderança acionada no primeiro marco vencido (seção 3).</span></li>
+      <li><span class="num-pill">2</span><span><b>Implantação com dono único por caso e aceite formal da franquia antes de vender.</b> 3 das 6 reclamações de Implantação são de imóvel vendido sem franquia apta; a mediana até a resposta pronta é de 3,8 dias.</span></li>
+      <li><span class="num-pill">3</span><span><b>Trava de preço mínimo antes de publicar tarifa.</b> Reserva cancelada pela Seazone ou anfitrião é o 1º motivo de hóspedes (8 de 32), com cancelamentos por erro de preço.</span></li>
+    </ol>
+  </div>
+  <div class="tiles">
+    <div class="card tile"><span class="v">55</span><span class="k">reclamações</span><span class="d">nov 28 · dez 27 (até 16/12)</span></div>
+    <div class="card tile"><span class="v bad">+72%</span><span class="k">vs nov–dez/25</span><span class="d">32 no mesmo período de 2025</span></div>
+    <div class="card tile"><span class="v">6,5h</span><span class="k">até a 1ª mensagem da área</span><span class="d">mediana · set–out: 16h</span></div>
+    <div class="card tile"><span class="v bad">3,8 dias</span><span class="k">Implantação até resposta pronta</span><span class="d">mediana · hóspedes 15h · proprietários 38h</span></div>
+  </div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Setor</th><th class="n">Nov</th><th class="n">Dez*</th><th class="n">Total</th><th class="n">% do total</th><th class="n">Set–out/26</th><th class="n">Nov–dez/25</th></tr></thead>
+      <tbody id="t-vol"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="legend" id="lg-month"></div>
+    <div class="chart" id="c-month" role="img" aria-label="Reclamações por mês e setor, março de 2025 a dezembro de 2026"></div>
+  </div>
+  <p class="note">* Dezembro até 16/12; no ritmo atual (27 em 16 dias) o mês fecha perto de 52. Hóspedes sobem todo fim de ano: 20 em dez/25, 20 em jan/26, 17 em dez/26. Proprietários iam de 0 a 2 por mês em 2025 e agora são 8 por mês. Implantação teve 1 em jul/26 e 1 em out/26 antes dos 6 do período. "Outros": 1 reclamação sobre corretor parceiro (comercial SZI).</p>
+</header>
+<nav class="jump" aria-label="Ir para a seção">
+  <a href="#h-tempo">1 · Onde o tempo é gasto</a>
+  <a href="#h-mot">2 · Motivos por setor</a>
+  <a href="#h-sla">3 · Melhorias</a>
+  <a href="#h-res">4 · Resultado no Reclame Aqui</a>
+  <a href="#h-lista">Lista completa</a>
+</nav>
+
+
+<section class="sec" aria-labelledby="h-tempo">
+  <span class="kicker">1 · Onde o tempo é gasto</span>
+  <h2 id="h-tempo">O atraso está na tratativa de cada área, não no processo do RA</h2>
+  <p>A 1ª mensagem da área ficou 2,5 vezes mais rápida que em set–out (16,3h → 6,5h). O que segura o caso é o intervalo até a resposta pronta: 15h em hóspedes, 38h em proprietários e 3,8 dias em Implantação. Depois de pronta, a publicação leva menos de 1h em hóspedes (0,6h) e Implantação (0,9h), mas 15,2h em proprietários.</p>
+  <div class="card">
+    <div class="legend">
+      <span><i style="background:var(--st-1)"></i>Chegou → 1ª mensagem da área</span>
+      <span><i style="background:var(--st-2)"></i>1ª mensagem → resposta pronta</span>
+      <span><i style="background:var(--st-3)"></i>Resposta pronta → publicada</span>
+    </div>
+    <div class="chart" id="c-stage" role="img" aria-label="Tempo típico por etapa e setor"></div>
+  </div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Setor</th><th class="n">1ª mensagem<br>set–out</th><th class="n">1ª mensagem<br>nov–dez</th><th class="n">Resp. pronta<br>set–out</th><th class="n">Resp. pronta<br>nov–dez</th><th class="n">Pronta → publicada<br>nov–dez</th><th class="n">Pronta em até 48h<br>nov–dez</th><th class="n">Pior caso</th><th class="n">Msgs por<br>thread</th></tr></thead>
+      <tbody id="t-tempo"></tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="card" style="display:grid;gap:8px">
+      <h3>O que segura os casos</h3>
+      <p class="note">Decisão de exceção sem dono (proprietário de 09/11, desconto de R$ 410: 6,9 dias até a resposta pronta), franquia que não responde, dependência de obra ou fornecedor, reembolso que depende da plataforma e reclamante que não atende.</p>
+    </div>
+    <div class="card" style="display:grid;gap:8px">
+      <h3>Cobranças na thread</h3>
+      <p class="note">Implantação precisou de 3,5 cobranças por caso; hóspedes e proprietários, 1,2 (contagem nas threads do Slack). Com marcos fixos (seção 3), a cobrança passa a chegar antes do vencimento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-mot">
+  <span class="kicker">2 · Motivos por setor</span>
+  <h2 id="h-mot">As reclamações nascem em processos das áreas</h2>
+  <div class="grid2" id="c-mot"></div>
+  <p class="note">Motivo atribuído pela causa descrita na thread, não só pelo título da reclamação.</p>
+<div class="sector">
+
+  <div class="area-h"><span class="dot" style="background:var(--s-hosp)"></span><h3>Hóspedes · 32 · o que muda</h3></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Motivo</th><th class="n">Qtd.</th><th>Evidência</th><th>Solução proposta</th></tr></thead>
+      <tbody>
+        <tr><td>Reserva cancelada pela Seazone ou anfitrião</td><td class="n">8</td><td>2 em Brasília, por erro de preço; 1 por ar-condicionado quebrado sem imóvel para realocar.</td><td>Trava de preço mínimo antes de publicar. Reserva confirmada não se cancela por erro de preço: honrar ou realocar em imóvel equivalente. Decidem RM e Pós-reserva.</td></tr>
+        <tr><td>Check-in, acesso e informações</td><td class="n">6</td><td>Hóspede na recepção sem resposta, endereço errado, instruções que não chegaram, pedido de dados fora do Airbnb.</td><td>Instruções automáticas 2 dias antes, com confirmação de leitura; plantão de check-in nos fins de semana da alta temporada.</td></tr>
+        <tr><td>Cancelamento, alteração e reembolso</td><td class="n">6</td><td>Vários terminaram em reembolso ou remarcação que poderia ter sido oferecida antes do RA.</td><td>Lista de exceções aprovadas (saúde, data errada em até 24h, remarcação sem custo) para resolver no 1º contato.</td></tr>
+        <tr><td>Imóvel sujo ou com manutenção</td><td class="n">5</td><td>Limpeza, mofo, janela quebrada, hóspede que teve de limpar.</td><td>Checklist da franquia com foto antes do check-in na alta temporada; imóveis reserva por praça em dez–jan.</td></tr>
+        <tr><td>Anúncio diferente do imóvel</td><td class="n">4</td><td>Piscina em obra, máquina de lavar inexistente, eventos não informados. Um resort avisou da obra em agosto e o anúncio não mudou.</td><td>Aviso de obra ou restrição do condomínio vira tarefa de atualizar o anúncio em até 24h.</td></tr>
+        <tr><td>Cobrança duplicada ou pouco clara</td><td class="n">3</td><td>Duplicidade, cobrança após avaliação negativa, taxa de visitante sem explicação.</td><td>Conferir cobrança extra antes de enviar e explicar cada valor por escrito.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Transversal: demora do Pós-reserva no pico ("alto tempo de espera por alto fluxo", 02/12; 1º retorno humano de cerca de 13h40 num caso Expedia, 09/12). Proposta: escala reforçada e prazo de 1º retorno em horas na alta temporada.</p>
+</div>
+<div class="sector">
+
+  <div class="area-h"><span class="dot" style="background:var(--s-prop)"></span><h3>Proprietários · 16 · o que muda</h3></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Motivo</th><th class="n">Qtd.</th><th>Evidência</th><th>Solução proposta</th></tr></thead>
+      <tbody>
+        <tr><td>Falha de execução da franquia</td><td class="n">6</td><td>Itens faltando no distrato, bloqueio de datas sem autorização, limpeza não feita, cancelamento sem aviso. No OBP0602 a franquia disse estar "focada na semana do feriado".</td><td>Prazo de resposta da franquia ao CS, com ocorrência na régua quando vencer; checklist de saída com fotos em todo distrato.</td></tr>
+        <tr><td>Sem retorno no SIA ou no app</td><td class="n">4</td><td>ADC105: 5h entre Decor, atendente e CS. BIP30010: SIA não entregou as mensagens. BAB0202: nenhum registro de contato.</td><td>Proprietário direto para o CS, alerta de mensagem não entregue e prazo de 1º retorno.</td></tr>
+        <tr><td>Desconto, cobrança ou extrato</td><td class="n">3</td><td>Desconto de R$ 410 sem aviso (09/11), multas de cancelamento, extrato confuso.</td><td>Avisar antes de descontar reembolso de hóspede, com motivo escrito no extrato.</td></tr>
+        <tr><td>Anúncio fora do ar</td><td class="n">2</td><td>Anúncio derrubado por erro de automação (05 a 18/11) e restrição automática do Airbnb.</td><td>Monitor diário de anúncio inativo, com responsável e prazo.</td></tr>
+        <tr><td>Atraso de obra (SPOT)</td><td class="n">1</td><td>Mais de 1 ano de atraso na entrega.</td><td>Comunicação periódica da Obras/PMO com data prevista.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="sector">
+
+  <div class="area-h"><span class="dot" style="background:var(--s-impl)"></span><h3>Implantação · 6 · o setor que mais demora</h3></div>
+  <div class="tiles">
+    <div class="card tile"><span class="v bad">3,8 dias</span><span class="k">mediana até a resposta pronta</span><span class="d">hóspedes 15h · proprietários 38h</span></div>
+    <div class="card tile"><span class="v bad">1 de 4</span><span class="k">prontas em até 48h</span><span class="d">entre os casos com minuta registrada</span></div>
+    <div class="card tile"><span class="v bad">3,5</span><span class="k">cobranças por caso</span><span class="d">hóspedes e proprietários: 1,2</span></div>
+    <div class="card tile"><span class="v bad">2</span><span class="k">reclamações do mesmo proprietário</span><span class="d">ECU0302: 09/12 e 15/12</span></div>
+  </div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Reclamação</th><th>Imóvel</th><th class="n">Resp. pronta</th><th>Onde travou</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.reclameaqui.com.br/seazone/nao-recebi-meu-kit-de-enxoval-apos-3-meses-e-a-seazone-nao-resolve_vxBXCpe4mba6VlpO/" target="_blank" rel="noopener">10/11 · Kit de enxoval não entregue após 3 meses</a></td><td>ABY40001</td><td class="n">—</td><td>Enxoval parado 11 dias com o franqueado antes do RA; entregue no dia seguinte à reclamação.</td></tr>
+        <tr><td><a href="https://www.reclameaqui.com.br/seazone/nao-recebi-o-servico-de-gestao-de-aluguel-e-solicito-a-rescisao-do-contrato_R92m7Aj2nq0eFoXw/" target="_blank" rel="noopener">18/11 · Não recebi o serviço e quero rescindir</a></td><td>JAM0527</td><td class="n">4,6 d</td><td>Encerramento decidido em 12/11 sem avisar a proprietária, que abriu o RA em 18/11 e foi avisada em 19/11. Distrato só em 25/11, após 2 cobranças; mensagem no SIA falhou e o e-mail estava errado.</td></tr>
+        <tr><td><a href="https://www.reclameaqui.com.br/seazone/fotografo-da-seazone-quebrou-prateleira-do-meu-apartamento-e-nao-resolvem_negcwb07LXK7vND1/" target="_blank" rel="noopener">30/11 · Fotógrafo quebrou a prateleira</a></td><td>BHC0706</td><td class="n">3,0 d</td><td>Ninguém sabia quem pagava: Decor, franquia, Implantação e CS até decidir descontar R$ 1.600 do fotógrafo.</td></tr>
+        <tr><td><a href="https://www.reclameaqui.com.br/seazone/meu-apartamento-foi-entregue-com-a-porta-rachada-e-nao-consigo-atendimento-humano_uQQ8XGD1DjuMSffz/" target="_blank" rel="noopener">30/11 · Apartamento entregue com porta rachada</a></td><td>ISO0404</td><td class="n">9,9 d</td><td>Dependia da Obras SZI e do fornecedor. Encerrado com resposta genérica, ainda sem data de troca.</td></tr>
+        <tr><td><a href="https://www.reclameaqui.com.br/seazone/paguei-o-enxoval-e-a-empresa-sumiu-quero-resolver-judicialmente_I72YqXziNpIt4Qeh/" target="_blank" rel="noopener">09/12 · Paguei o enxoval e a empresa sumiu</a></td><td>ECU0302</td><td class="n">1,3 d</td><td>Em 07/12 o proprietário avisou no SIA que iria à Justiça; o prazo venceu só com mensagem automática. 1º contato humano em 10/12, à espera da definição da franquia. Já sob o SLA vigente: resumo em 30,5h, publicação confirmada em 32,1h.</td></tr>
+        <tr><td><a href="https://www.reclameaqui.com.br/seazone/a-empresa-seazone-me-fez-gastar-r40000-e-se-nega-a-devolver-meu-dinheiro_HOf0sisIvIGbNafe/" target="_blank" rel="noopener">15/12 · Gastei R$ 400 e não devolvem</a></td><td>ECU0302</td><td class="n">em contato</td><td>A franquia recusa o imóvel desde o início, e o onboarding seguiu mesmo depois do distrato.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">"—": minuta não registrada na thread. Resp. pronta contada da chegada do caso.</p>
+  <div class="card" style="display:grid;gap:12px">
+    <h3>O que a Implantação precisa mudar</h3>
+    <ul class="list-plain">
+      <li><b>Dono único por caso.</b><span class="ev">Samuel ou Larissa assume, fala com o proprietário e puxa franquia, Obras, Decor e Financeiro. No BHC0706 o caso passou por 4 equipes até alguém decidir.</span></li>
+      <li><b>Aceite formal da franquia antes de vender e cobrar.</b><span class="ev">Sem adesão ou enxoval sem o aceite da franquia da praça; distrato trava o onboarding. Atinge 3 das 6 reclamações (JAM0527 e as duas do ECU0302).</span></li>
+      <li><b>Falar com o reclamante no mesmo dia, mesmo sem solução.</b><span class="ev">A equipe esperava franquia, Obras ou Financeiro antes do 1º retorno. O marco de 1h da proposta de SLA cobre isso.</span></li>
+      <li><b>Dependência não segura a resposta.</b><span class="ev">Resumo com o que se sabe e pendências com dono e data (marcos de 3h e 4h); provisória publicada em 6h.</span></li>
+      <li><b>Tabela de quem paga cada dano.</b><span class="ev">Dano de fotógrafo ou fornecedor: a Seazone paga o proprietário em até 48h e desconta do prestador depois.</span></li>
+      <li><b>Enxoval com prazo e responsável.</b><span class="ev">Status de entrega visível para o CS, com alerta quando passar do prazo.</span></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="h-sla">
+  <span class="kicker">3 · Melhorias</span>
+  <h2 id="h-sla">Plano de melhorias por área, em 3 dias</h2>
+  <p>Oito áreas, 35 mudanças, todas tiradas dos casos de nov–dez. Cada área implanta a sua lista em 3 dias corridos no canal #crise-reclame-aqui. A mudança só conta como implantada depois da validação da Carol.</p>
+
+  <div class="card" style="display:grid;gap:14px">
+    <h3>Como vamos rodar</h3>
+    <ol class="decisions">
+      <li><span class="num-pill">D0</span><span><b>Canal #crise-reclame-aqui criado e processo postado.</b> Um fio por área, com a lista de mudanças desta seção e a área marcada. Cada área responde "assumo" com o nome do responsável.</span></li>
+      <li><span class="num-pill">D0–D3</span><span><b>3 dias corridos para todas as áreas implantarem.</b> Atualização diária no fio da área: o que foi feito, o que falta.</span></li>
+      <li><span class="num-pill">D3</span><span><b>Evidência no fio.</b> Cada área posta a prova de que a mudança está no ar: print, regra escrita, checklist ou alerta funcionando.</span></li>
+      <li><span class="num-pill">Carol</span><span><b>Validação área por área no canal.</b> Status de cada mudança: Validada, Ajustar ou Pendente. Sem validação, a mudança não conta como implantada.</span></li>
+    </ol>
+    <p class="note"><span class="pill good">Validada</span> <span class="pill warn">Ajustar</span> <span class="pill">Pendente</span> · <span class="pill prop">Sistema</span> mudança que não cabe em 3 dias: no D3 a área entrega a regra manual provisória e o pedido aberto, com dono e data.</p>
+  </div>
+
+<div class="sector">
+  <div class="area-h"><h3>Implantação · 9 mudanças</h3><span class="note">6 reclamações · Samuel e Larissa</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Mudança</th><th>Como faremos</th><th>Evidência no D3</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Dono único por caso</b></td><td>Samuel ou Larissa responde "assumo" no caso e passa a falar com o proprietário e a puxar franquia, Obras, Decor e Financeiro. No BHC0706 o caso passou por 4 equipes até alguém decidir.</td><td>Regra escrita no fio e casos abertos com dono nomeado.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Aceite formal da franquia antes de vender e cobrar</b></td><td>Sem adesão nem enxoval sem o aceite da franquia da praça. Distrato trava o onboarding. Atinge 3 das 6 reclamações (JAM0527 e as duas do ECU0302).</td><td>Regra escrita e publicada para quem vende e cobra.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Falar com o reclamante no mesmo dia</b></td><td>Ligação ou WhatsApp no marco de 1h, mesmo sem solução: quem cuida, próximo passo e quando volta. Não espera franquia, Obras ou Financeiro. Horário e canal na thread.</td><td>Registro "contato feito às HH:MM" nos casos do período.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Thread atualizada sem cobrança</b></td><td>Uma linha a cada 24h em todo caso aberto, sem precisar de cobrança: o que mudou e a próxima data. Hoje são 3,5 cobranças por caso, contra 1,2 nas outras áreas.</td><td>Linhas diárias nos casos abertos.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Avisar o proprietário de qualquer decisão no mesmo dia</b></td><td>Decisão tomada, proprietário avisado no mesmo dia, com registro na thread. No JAM0527 o encerramento foi decidido em 12/11 e a proprietária só soube em 19/11, depois de abrir o RA.</td><td>Regra escrita no fio.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>SIA e réplicas respondidos por uma pessoa em até 24h</b></td><td>Mensagem automática não conta. No ECU0302 o prazo do proprietário venceu sem resposta humana e uma réplica ficou mais de 2 semanas parada.</td><td>Regra escrita e réplicas em aberto respondidas.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Resposta pronta em até 48h</b></td><td>A provisória segue o prazo de 6h. Se a solução depende de outra área, a resposta informa a data combinada com ela, sem esperar o desfecho.</td><td>Regra escrita no fio.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Tabela de quem paga cada dano</b></td><td>Dano de fotógrafo ou fornecedor: a Seazone paga o proprietário em até 48h e desconta do prestador depois.</td><td>Tabela publicada no fio.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Enxoval com prazo e responsável</b> <span class="pill prop">Sistema</span></td><td>Em 3 dias: lista dos enxovais em aberto, com prazo e responsável, compartilhada com o CS. Pedido aberto para o status de entrega visível ao CS, com alerta de prazo vencido. No ABY40001 o enxoval ficou 11 dias parado com o franqueado antes do RA.</td><td>Lista compartilhada e pedido aberto com dono e data.</td><td><span class="pill">Pendente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sector">
+  <div class="area-h"><h3>Pós-reserva (hóspedes) · 6 mudanças</h3><span class="note">32 reclamações de hóspedes · responsável: Nathalia Beltramello</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Mudança</th><th>Como faremos</th><th>Evidência no D3</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Reserva confirmada: honrar ou realocar</b></td><td>Cancelamento por erro de preço deixa de existir. A reserva é honrada ou o hóspede vai para imóvel equivalente. Regra decidida com RM. 8 de 32 reclamações são de reserva cancelada pela Seazone ou anfitrião.</td><td>Regra escrita, assinada por Pós-reserva e RM.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Instruções de check-in 2 dias antes</b></td><td>Envio 2 dias antes da chegada, pedindo confirmação de leitura. Onde o envio automático não cobrir, envio manual provisório e pedido aberto com dono e data. 6 reclamações de check-in, acesso e informações.</td><td>Modelo de mensagem e envios do período.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Plantão de check-in nos fins de semana</b></td><td>Escala nominal de plantão para os fins de semana da alta temporada. Caso de hóspede na recepção sem resposta (08/12).</td><td>Escala publicada.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Revisar a exigência de dados fora da plataforma</b></td><td>Rever quando se pede documento fora do Airbnb. Uma reclamação de 14/12 veio desse pedido.</td><td>Regra revisada e escrita.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Lista de exceções aprovadas</b></td><td>Saúde, data errada em até 24h e remarcação sem custo resolvidos no 1º contato, sem escalar. 6 reclamações de cancelamento, alteração e reembolso; vários terminaram em reembolso que podia vir antes do RA.</td><td>Lista publicada para o time.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Escala reforçada e prazo de 1º retorno</b></td><td>Escala reforçada na alta temporada e prazo de 1º retorno em horas. Houve "alto tempo de espera por alto fluxo" (02/12) e 1º retorno humano de cerca de 13h40 (09/12).</td><td>Escala e prazo publicados.</td><td><span class="pill">Pendente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sector">
+  <div class="area-h"><h3>Revenue Management (preço) · 2 mudanças</h3><span class="note">8 reclamações de reserva cancelada, 2 em Brasília por erro de preço · responsável: Fábio Biasi</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Mudança</th><th>Como faremos</th><th>Evidência no D3</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Trava de preço mínimo antes de publicar</b> <span class="pill prop">Sistema</span></td><td>Em 3 dias: conferência manual do preço mínimo antes de publicar tarifa, com responsável nomeado. Pedido aberto para a trava automática, com dono e data.</td><td>Regra manual escrita e pedido aberto com dono e data.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Erro de preço não cancela reserva</b></td><td>Erro de preço em reserva confirmada vira honrar ou realocar, decidido com Pós-reserva. RM não cancela.</td><td>Regra escrita, assinada por RM e Pós-reserva.</td><td><span class="pill">Pendente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sector">
+  <div class="area-h"><h3>Proprietários / CS · 4 mudanças</h3><span class="note">16 reclamações de proprietários · Raquel e Luiza</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Mudança</th><th>Como faremos</th><th>Evidência no D3</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Proprietário direto para o CS</b></td><td>Contato do proprietário cai no CS, sem passar por outras equipes. No ADC105 foram 5h entre Decor, atendente e CS. 4 reclamações de proprietário sem retorno no SIA ou no app.</td><td>Fluxo escrito e publicado.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Prazo de 1º retorno ao proprietário</b></td><td>Prazo definido e escrito. No BAB0202 não houve nenhum registro de contato.</td><td>Prazo publicado no fio.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Alerta de mensagem não entregue no SIA</b> <span class="pill prop">Sistema</span></td><td>Em 3 dias: conferência manual diária das mensagens de proprietário sem resposta, com responsável. Pedido aberto para o alerta, com dono e data. No BIP30010 o SIA não entregou as mensagens.</td><td>Regra manual escrita e pedido aberto com dono e data.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Comunicação periódica de obra (SPOT)</b></td><td>Obras/PMO informa o investidor periodicamente com a data prevista de entrega. 1 reclamação de mais de 1 ano de atraso.</td><td>Periodicidade combinada e 1º envio feito.</td><td><span class="pill">Pendente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sector">
+  <div class="area-h"><h3>Franquias (operação) · 4 mudanças</h3><span class="note">6 reclamações de falha de execução da franquia e 5 de imóvel sujo ou com manutenção · responsável: Vivih Aguilera</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Mudança</th><th>Como faremos</th><th>Evidência no D3</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Prazo de resposta da franquia ao CS</b></td><td>Prazo comunicado às franquias. Prazo vencido vira ocorrência na régua. No OBP0602 a franquia disse estar "focada na semana do feriado".</td><td>Comunicado às franquias e regra da ocorrência escrita.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Checklist de saída com fotos em todo distrato</b></td><td>Nenhum distrato fecha sem o checklist com fotos. Origem: itens faltando no distrato.</td><td>Checklist publicado e enviado às franquias.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Checklist com foto antes do check-in</b></td><td>Na alta temporada, a franquia envia foto do imóvel pronto antes de cada check-in. Origem: limpeza, mofo, janela quebrada, hóspede que teve de limpar.</td><td>Checklist publicado e enviado às franquias.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Imóveis reserva por praça em dez–jan</b></td><td>Lista de imóveis livres por praça para realocar hóspede. Um cancelamento veio de ar-condicionado quebrado sem imóvel para realocar.</td><td>Lista por praça compartilhada com Pós-reserva.</td><td><span class="pill">Pendente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sector">
+  <div class="area-h"><h3>Anúncios · 2 mudanças</h3><span class="note">4 reclamações de anúncio diferente do imóvel e 2 de anúncio fora do ar · responsável: Larissa Constantino</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Mudança</th><th>Como faremos</th><th>Evidência no D3</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Aviso de obra ou restrição vira atualização em 24h</b></td><td>Todo aviso de obra ou restrição do condomínio abre tarefa de atualizar o anúncio em até 24h. Um resort avisou da obra em agosto e o anúncio não mudou.</td><td>Regra escrita e anúncios citados nas reclamações revisados.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Monitor diário de anúncio inativo</b> <span class="pill prop">Sistema</span></td><td>Em 3 dias: conferência manual diária de anúncios inativos, com responsável e prazo. Pedido aberto para o monitor, com dono e data. Um anúncio ficou fora do ar de 05 a 18/11 por erro de automação.</td><td>Regra manual escrita e pedido aberto com dono e data.</td><td><span class="pill">Pendente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sector">
+  <div class="area-h"><h3>Financeiro · 3 mudanças</h3><span class="note">3 reclamações de desconto ou extrato (proprietários) e 3 de cobrança duplicada ou pouco clara (hóspedes) · responsável: Rayanne</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Mudança</th><th>Como faremos</th><th>Evidência no D3</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Aviso antes de descontar do proprietário</b></td><td>Desconto de reembolso de hóspede só depois de avisar o proprietário, com o motivo escrito no extrato em linguagem simples. Origem: desconto de R$ 410 sem aviso (09/11).</td><td>Regra escrita e modelo de aviso.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Cobrança extra conferida e explicada</b></td><td>Toda cobrança extra ao hóspede é conferida antes do envio e cada valor é explicado por escrito na mesma mensagem. Origem: duplicidade, cobrança após avaliação negativa, taxa de visitante sem explicação.</td><td>Regra escrita e modelo de mensagem.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Dano de prestador pago em 48h</b></td><td>Pela tabela de quem paga cada dano: a Seazone paga o proprietário em até 48h e desconta do fotógrafo ou fornecedor depois.</td><td>Fluxo de pagamento escrito.</td><td><span class="pill">Pendente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="sector">
+  <div class="area-h"><h3>Qualidade (processo do RA) · 5 mudanças</h3><span class="note">55 reclamações passam pelo processo · Vic</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Mudança</th><th>Como faremos</th><th>Evidência no D3</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Seis marcos com registro padronizado</b></td><td>30 min, 1h, 3h, 4h, 5h e 6h, cada um com responsável. Registro fixo na thread: "assumo", "contato feito às HH:MM", "resumo". Detalhe na linha do tempo abaixo.</td><td>Modelo de registro fixado no canal do RA.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Liderança acionada no 1º marco vencido</b></td><td>30 min sem responsável, 1h sem contato ou 4h sem resumo acionam a gerente do time na thread. Acionamento em 6h e task crítica no Taskdex seguem como hoje.</td><td>Regra escrita e 1º acionamento registrado.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Dependência não suspende o SLA</b></td><td>Franquia, Obras, Decor, Financeiro, plataforma ou reclamante não param o relógio. Provisória publicada em 6h e pendência com dono e data.</td><td>Regra escrita no canal do RA.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Linha diária às 17h por caso aberto</b></td><td>Responsável, pendências e previsão. É também o retorno ao reclamante, mesmo sem novidade.</td><td>Linhas das 17h nos casos abertos.</td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td><b>Indicadores semanais por setor</b></td><td>% de cumprimento de cada marco, tempo até o 1º contato e até a tratativa, % publicadas em até 6h e escalonamentos. Detalhe no fim desta seção.</td><td>1ª leitura semanal publicada.</td><td><span class="pill">Pendente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+  <div class="area-h"><h3>Painel de validação da Carol</h3><span class="pill">D3</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Área</th><th class="n">Nº de mudanças</th><th>Responsável</th><th>Evidência entregue</th><th>Validação Carol</th></tr></thead>
+      <tbody>
+        <tr><td>Implantação</td><td class="n">9</td><td>Samuel e Larissa</td><td></td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td>Pós-reserva (hóspedes)</td><td class="n">6</td><td>Nathalia Beltramello</td><td></td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td>Revenue Management (preço)</td><td class="n">2</td><td>Fábio Biasi</td><td></td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td>Proprietários / CS</td><td class="n">4</td><td>Raquel e Luiza</td><td></td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td>Franquias (operação)</td><td class="n">4</td><td>Vivih Aguilera</td><td></td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td>Anúncios</td><td class="n">2</td><td>Larissa Constantino</td><td></td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td>Financeiro</td><td class="n">3</td><td>Rayanne</td><td></td><td><span class="pill">Pendente</span></td></tr>
+        <tr><td>Qualidade (processo do RA)</td><td class="n">5</td><td>Vic</td><td></td><td><span class="pill">Pendente</span></td></tr>
+        <tr class="tot"><td>Total</td><td class="n">35</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">4 mudanças marcadas como Sistema (preço mínimo, alerta do SIA, monitor de anúncio, status de enxoval) contam como implantadas no D3 com a regra manual e o pedido aberto; a mudança de sistema segue com o dono e a data do pedido.</p>
+
+  <h3>Processo do RA (Qualidade): mesmas 6 horas, divididas em marcos com dono</h3>
+  <p>A proposta vale para todos os setores e complementa o SLA de alta temporada em vigor desde 09/12/2026. O prazo de 6h para publicar continua; o que muda é que o atraso aparece antes de estourar.</p>
+  <p class="note"><span class="pill vig">Vigente</span> já vale, conforme o comunicado de 09/12/2026. <span class="pill prop">Proposta</span> depende de validação.</p>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th></th><th><span class="pill vig">Vigente</span> desde 09/12</th><th><span class="pill prop">Proposta</span></th></tr></thead>
+      <tbody>
+        <tr><td><b>Prazo geral</b></td><td>Resposta publicada em até 6h da chegada, resolvida ou provisória. Finalização buscada até 17h do mesmo dia.</td><td>Mantido.</td></tr>
+        <tr><td><b>Etapas</b></td><td>Contato privado, resumo na thread e publicação, sem prazo por etapa.</td><td>Seis marcos cumulativos (30 min, 1h, 3h, 4h, 5h, 6h), cada um com responsável.</td></tr>
+        <tr><td><b>Liderança</b></td><td>Entra quando as 6h estouram: gerente do time acionada; Vic e Rayanne abrem task crítica no Taskdex.</td><td>Entra no 1º marco intermediário vencido. Acionamento em 6h e task crítica seguem como estão.</td></tr>
+        <tr><td><b>Dependências</b></td><td>Sem regra escrita.</td><td>Franquia, Obras, Financeiro, plataforma ou reclamante não suspendem o SLA: provisória publicada e pendência com dono e data.</td></tr>
+        <tr><td><b>Casos em aberto</b></td><td>Caso não fechado até 17h passa ao dia seguinte, com a resposta já publicada.</td><td>Linha diária às 17h por caso aberto: responsável, pendências, previsão. É também o retorno ao reclamante.</td></tr>
+        <tr><td><b>Jurídico e aprovação</b></td><td>Procon, processo ou acusação grave passam pelo Jurídico (Pivanti). Aprovação pela tabela "Quem responde cada tipo".</td><td>Mantido.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="area-h"><h3>Linha do tempo</h3><span class="pill prop">Proposta</span></div>
+  <p class="note">Prazos cumulativos a partir da chegada; chegada fora do horário vira a primeira do dia seguinte, como na regra vigente.</p>
+  <div class="tl">
+    <div class="card tl-step"><span class="t">30 min</span><span class="w">Responsável definido</span><span class="r">Time marcado na thread. Uma pessoa responde "assumo" e passa a ser a única dona do caso.</span></div>
+    <div class="card tl-step"><span class="t">1h</span><span class="w">1º contato privado</span><span class="r">Responsável liga ou manda WhatsApp, mesmo sem solução. Horário e canal na thread.</span></div>
+    <div class="card tl-step"><span class="t">3h</span><span class="w">Caso apurado</span><span class="r">Sapron, SIA, franquia, reservas. O que depende de terceiros vira pendência com dono e data.</span></div>
+    <div class="card tl-step"><span class="t">4h</span><span class="w">Resumo e proposta na thread</span><span class="r">O que houve, o que foi feito, o que será oferecido. Sem resumo, ninguém promete valor ou prazo.</span></div>
+    <div class="card tl-step"><span class="t">5h</span><span class="w">Resposta aprovada</span><span class="r">Aprovador da tabela vigente (ex.: Larissa ou Samuel em Implantação, Raquel ou Luiza em Proprietário). Jurídico antes, quando exigido.</span></div>
+    <div class="card tl-step"><span class="t">6h</span><span class="w">Publicada</span><span class="r">Qualidade (Vic) publica a definitiva ou a provisória e completa quando fechar.</span></div>
+  </div>
+
+  <div class="area-h"><h3>Ponto de partida desde 09/12</h3><span class="pill vig">Vigente</span></div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Etapa observável no Slack (17 casos, 09 a 16/12)</th><th class="n">Com registro</th><th class="n">Mediana</th><th class="n">Dentro do marco</th></tr></thead>
+      <tbody>
+        <tr><td>1ª mensagem da área (marco proposto: 30 min)</td><td class="n">16</td><td class="n">3,3h</td><td class="n">1 de 16</td></tr>
+        <tr><td>Resumo ou minuta na thread (marco proposto: 4h)</td><td class="n">12</td><td class="n">11,9h</td><td class="n">1 de 12</td></tr>
+        <tr><td>Publicação confirmada (prazo vigente: 6h)</td><td class="n">10</td><td class="n">20,9h</td><td class="n">0 de 10</td></tr>
+        <tr><td>1º contato privado (marco proposto: 1h)</td><td colspan="3">Não é registrado de forma padronizada; passa a ser medido com a proposta.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Horas corridas desde o post no Slack, sem regra de chegada noturna. Referência, não apuração oficial: casos anteriores a 09/12 não entram no novo SLA, e a apuração depende do registro padronizado de cada marco ("assumo", "contato feito às HH:MM", "resumo").</p>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="area-h"><h3>Indicadores semanais por setor</h3><span class="pill prop">Proposta</span></div>
+    <ul class="list-plain">
+      <li><b>% de cumprimento de cada marco</b><span class="ev">Casos no prazo de cada marco ÷ casos do setor, pelo horário do registro na thread.</span></li>
+      <li><b>Tempo até o 1º contato e até a tratativa</b><span class="ev">Da chegada ao contato privado registrado e ao resumo com proposta.</span></li>
+      <li><b>% publicadas em até 6h</b><span class="ev">Definitivas ou provisórias ÷ recebidas; também no fechamento do mês.</span></li>
+      <li><b>Escalonamentos</b><span class="ev">Acionamentos da liderança, separados entre preventivos (marco intermediário) e de 6h (com task crítica).</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-res">
+  <span class="kicker">4 · Resultado no Reclame Aqui</span>
+  <h2 id="h-res">Resolução avaliada pelo cliente</h2>
+  <p>Só 17 das 55 já foram avaliadas pelo cliente, então os percentuais ainda vão mudar. 6 casos de 14 e 15/12 estão em tratativa.</p>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Período</th><th class="n">Reclamações</th><th class="n">Respondidas</th><th class="n">Avaliadas</th><th class="n">Resolvido</th><th class="n">Voltaria</th><th class="n">Nota média</th></tr></thead>
+      <tbody id="t-res"></tbody>
+    </table>
+  </div>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>Nov–dez por setor</th><th class="n">Reclamações</th><th class="n">Respondidas</th><th class="n">Avaliadas</th><th class="n">Resolvido</th><th class="n">Nota média</th></tr></thead>
+      <tbody id="t-res-area"></tbody>
+    </table>
+  </div>
+  <div class="tiles">
+    <div class="card tile"><span class="v">7,1</span><span class="k">nota oficial do RA · "Bom"</span><span class="d">16/06 a 16/12/2026 · 121 reclamações</span></div>
+    <div class="card tile"><span class="v">95%</span><span class="k">respondidas</span><span class="d">índice oficial</span></div>
+    <div class="card tile"><span class="v">72%</span><span class="k">resolvidas</span><span class="d">índice oficial</span></div>
+    <div class="card tile"><span class="v">59%</span><span class="k">voltariam a fazer negócio</span><span class="d">índice oficial · nota média 6,28</span></div>
+  </div>
+  <p class="note">Índice oficial: aba Cálculo da Nota do RA, janela de 6 meses (não é o recorte nov–dez). "Voltaria" do período e a série histórica vêm da planilha do RA; não estão nos 55 registros deste relatório.</p>
+</section>
+
+<section class="sec" aria-labelledby="h-lista">
+  <span class="kicker">Anexo · Todas as reclamações de nov–dez</span>
+  <h2 id="h-lista">Lista completa</h2>
+  <div class="filters" id="flt" role="group" aria-label="Filtrar por setor"></div>
+  <div class="tscroll" style="max-height:640px;overflow-y:auto">
+    <table>
+      <thead><tr><th>Data</th><th>Setor</th><th>Reclamação</th><th>Motivo</th><th class="n">1ª msg</th><th class="n">Resp. pronta</th><th>Status RA</th><th>Resolvido</th><th class="n">Nota</th></tr></thead>
+      <tbody id="t-list"></tbody>
+    </table>
+  </div>
+  <p class="note">Tempos contados da chegada do caso. "—": etapa não registrada na thread.</p>
+</section>
+
+</div>
+<div class="tip" id="tip" hidden></div>
+<script>window.__DATA__={"rows":[{"d":"2026-11-03","a":"Proprietário","t":"Não consigo contato telefônico com a Seazone","m":"Atendimento sem retorno (SIA/app)","f":17.590425027741325,"dr":113.98370221661197,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-consigo-contato-telefonico-com-a-seazone_P-NBkP7wd_RrD4HF/"},{"d":"2026-11-03","a":"Hóspedes","t":"Meu imóvel alugado está sujo, com janela quebrada e sem segurança","m":"Imóvel em más condições (limpeza/manutenção)","f":13.467670305569966,"dr":86.58238466666805,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/meu-imovel-alugado-esta-sujo-com-janela-quebrada-e-sem-seguranca_h86MpQL7lLA5Y-rZ/"},{"d":"2026-11-04","a":"Hóspedes","t":"MINHA RESERVA FOI CANCELADA PELA ANFITRIÃ HORAS ANTES DO CHECK-IN, QUANDO EU JÁ ESTAVA NA ESTRADA E NÃO OFERECERAM NENHUMA SOLUÇÃO, ACABAMOS SEM TER ONDE FICAR","m":"Reserva cancelada pela Seazone/anfitrião","f":45.78626654446125,"dr":151.64013512498803,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/minha-reserva-foi-cancelada-pela-anfitria-horas-antes-do-check-in-quando-eu-ja-estava-na-estrada-e-nao-ofereceram-nenhuma-solucao-acabamos-sem-ter-onde-ficar_4jI-H7MHcPl1BhUB/"},{"d":"2026-11-07","a":"Hóspedes","t":"Cancelamento, ou troca de apartamento.","m":"Política de cancelamento/alteração/reembolso","f":null,"dr":null,"st":"Avaliado","rs":"Sim","n":"10","link":"https://www.reclameaqui.com.br/seazone/cancelamento-ou-troca-de-apartamento_uxUuUqDFsimxAkUO/"},{"d":"2026-11-08","a":"Hóspedes","t":"Não recebi desconto justo e a Seazone não me realocou após problemas na hospedagem","m":"Imóvel em más condições (limpeza/manutenção)","f":69.47925283888976,"dr":null,"st":"Avaliado","rs":"Sim","n":"8","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-desconto-justo-e-a-seazone-nao-me-realocou-apos-problemas-na-hospedagem_GD8hHv8q64OgS3qK/"},{"d":"2026-11-09","a":"Proprietário","t":"Exijo a devolução de R$ 410,00 descontados indevidamente pela Seazone","m":"Desconto, cobrança ou extrato","f":17.458011208309067,"dr":166.6091243000163,"st":"Avaliado","rs":"Sim","n":"3","link":"https://www.reclameaqui.com.br/seazone/exijo-a-devolucao-de-r-41000-descontados-indevidamente-pela-seazone_bK1kb_FZ9Fkxoi_B/"},{"d":"2026-11-10","a":"Proprietário","t":"Não recebi a reposição de itens que os hóspedes levaram do meu apto","m":"Falha de execução da franquia","f":30.118467397226226,"dr":null,"st":"Desativada","rs":"Sem avaliação","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-a-reposicao-de-itens-que-os-hospedes-levaram-do-meu-apto_WhX2cpV7ZiLbragJ/"},{"d":"2026-11-10","a":"Implantação","t":"Não recebi meu kit de enxoval após 3 meses e a Seazone não resolve","m":"Enxoval retido/não entregue","f":0.0745268972714742,"dr":null,"st":"Avaliado","rs":"Sim","n":"4","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-meu-kit-de-enxoval-apos-3-meses-e-a-seazone-nao-resolve_vxBXCpe4mba6VlpO/"},{"d":"2026-11-10","a":"Proprietário","t":"Tenho dificuldade em entender os resultados financeiros e despesas no portal Seazone","m":"Desconto, cobrança ou extrato","f":17.365148744450675,"dr":null,"st":"Avaliado","rs":"Não","n":"4","link":"https://www.reclameaqui.com.br/seazone/tenho-dificuldade-em-entender-os-resultados-financeiros-e-despesas-no-portal-seazone_hdHOj3ZIzIiO0auu/"},{"d":"2026-11-10","a":"Proprietário","t":"Fui cobrada indevidamente pela Seazone após prejuízo financeiro","m":"Desconto, cobrança ou extrato","f":15.153925972183545,"dr":45.288364630540215,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/fui-cobrada-indevidamente-pela-seazone-apos-prejuizo-financeiro_uNPm5CkoEYP5Dt94/"},{"d":"2026-11-11","a":"Hóspedes","t":"Fiquei sem hospedagem e com endereço errado por culpa da Seazone","m":"Check-in, acesso e informações da estadia","f":1.800738386048211,"dr":null,"st":"Avaliado","rs":"Não","n":"0","link":"https://www.reclameaqui.com.br/seazone/fiquei-sem-hospedagem-e-com-endereco-errado-por-culpa-da-seazone_-knON-c34fkTMhjw/"},{"d":"2026-11-15","a":"Hóspedes","t":"Fui cobrada por limpeza inclusa e tive que fazer o serviço e gravar vídeos","m":"Imóvel em más condições (limpeza/manutenção)","f":79.25997404164738,"dr":null,"st":"Réplica","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/fui-cobrada-por-limpeza-inclusa-e-tive-que-fazer-o-servico-e-gravar-videos_UWfMQbhSipWf2L99/"},{"d":"2026-11-16","a":"Proprietário","t":"Não recebi o valor esperado de aluguel e meu anúncio fica fora do ar","m":"Anúncio fora do ar / receita","f":25.106222438878483,"dr":49.475910833345516,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-o-valor-esperado-de-aluguel-e-meu-anuncio-fica-fora-do-ar_I3hj8GBd3mylCSgD/"},{"d":"2026-11-16","a":"Hóspedes","t":"Studio com mofo e cheiro forte, Seazone recusou reembolso","m":"Imóvel em más condições (limpeza/manutenção)","f":52.60222343610393,"dr":null,"st":"Avaliado","rs":"Não","n":"0","link":"https://www.reclameaqui.com.br/seazone/studio-com-mofo-e-cheiro-forte-seazone-recusou-reembolso_H0Yks0kiKWvF5t3m/"},{"d":"2026-11-17","a":"Sem área","t":"Corretor da My Broker fez comentários pessoais sobre mim","m":"Corretor parceiro (comercial SZI)","f":15.967582044468985,"dr":139.53349697781934,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/corretor-da-my-broker-fez-comentarios-pessoais-sobre-mim_fKrtViztZC8gIgTT/"},{"d":"2026-11-18","a":"Implantação","t":"Não recebi o serviço de gestão de aluguel e solicito a rescisão do contrato","m":"Imóvel vendido sem franquia apta","f":2.6148825083176295,"dr":111.57663414723343,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-o-servico-de-gestao-de-aluguel-e-solicito-a-rescisao-do-contrato_R92m7Aj2nq0eFoXw/"},{"d":"2026-11-18","a":"Hóspedes","t":"Meu apto em Brasília foi cancelado pelo Booking sem justificativa","m":"Reserva cancelada pela Seazone/anfitrião","f":113.59313625832398,"dr":null,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/meu-apto-em-brasilia-foi-cancelado-pelo-booking-sem-justificativa_zuDVZVFnVyshFAHl/"},{"d":"2026-11-19","a":"Hóspedes","t":"Seazone negou reembolso e recusou manter reserva","m":"Política de cancelamento/alteração/reembolso","f":5.965250963899824,"dr":6.275253136157989,"st":"Aguardando avaliação","rs":"","n":"","link":"http://reclameaqui.com.br/seazone/seazone-negou-reembolso-e-recusou-manter-reserva_5o3MQs7hVdip25fm/"},{"d":"2026-11-20","a":"Hóspedes","t":"SEAZONE CANCELA RESERVA CONFIRMADA EM BRASÍLIA, SEM QUALQUER JUSTIFICATIVA, DESCASO, DESRESPEITO AO CONSUMIDOR E SUSPEITA DE ESPECULAÇÃO COM PREÇOS EM PERÍODO DE ALTA DEMANDA","m":"Reserva cancelada pela Seazone/anfitrião","f":5.980437530544069,"dr":37.0245087666644,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/seazone-cancela-reserva-em-brasilia-sem-qualquer-justificativa-descaso-desrespeito-ao-consumidor-e-suspeita-de-especulacao-com-precos-em-periodo-de-alta-demanda_BOvs1fHzLqCrc6I1/"},{"d":"2026-11-20","a":"Hóspedes","t":"Cancelaram minha reserva de apartamento alugado e paguei antecipado","m":"Reserva cancelada pela Seazone/anfitrião","f":5.976649547285504,"dr":10.20099606944455,"st":"Avaliado","rs":"Não","n":"0","link":"https://www.reclameaqui.com.br/seazone/cancelaram-minha-reserva-de-apartamento-alugado-e-paguei-antecipado_plu0imVB8EbQnLRN/"},{"d":"2026-11-21","a":"Proprietário","t":"Faltam itens no meu apartamento e a Seazone não resolve","m":"Falha de execução da franquia","f":2.514994536108441,"dr":30.657527761128215,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/faltam-itens-no-meu-apartamento-e-a-seazone-nao-resolve_c24gxC6i_oW2GXyu/"},{"d":"2026-11-22","a":"Hóspedes","t":"Paguei por uma reserva com data errada e não recebi reembolso","m":"Política de cancelamento/alteração/reembolso","f":5.946636738909615,"dr":10.137991047236655,"st":"Avaliado","rs":"Sim","n":"10","link":"https://www.reclameaqui.com.br/seazone/paguei-por-uma-reserva-com-data-errada-e-nao-recebi-reembolso_yv1-jPBv4ULfzSb0/"},{"d":"2026-11-25","a":"Hóspedes","t":"Não consigo alterar minha reserva no Airbnb e não recebo reembolso","m":"Política de cancelamento/alteração/reembolso","f":22.948714758290183,"dr":116.89610640274154,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-consigo-alterar-minha-reserva-no-airbnb-e-nao-recebo-reembolso_aFlV3h_4BSCQIyJb/"},{"d":"2026-11-26","a":"Proprietário","t":"Bloqueio de datas pra aluguel sem minha autorização.","m":"Falha de execução da franquia","f":0.32878016942077215,"dr":26.933418008353975,"st":"Desativada","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/bloqueio-de-datas-pra-aluguel-sem-minha-autorizacao_dkuQ3boNCErYXU6J/"},{"d":"2026-11-26","a":"Hóspedes","t":"Não consigo remarcar minha reserva no Airbnb e solicito reembolso","m":"Política de cancelamento/alteração/reembolso","f":0.011086505585246617,"dr":null,"st":"Avaliado","rs":"Não","n":"5","link":"https://www.reclameaqui.com.br/seazone/nao-consigo-remarcar-minha-reserva-no-airbnb-e-solicito-reembolso_om5EpMDwA7NWvPVv/"},{"d":"2026-11-26","a":"Hóspedes","t":"Fui cobrado indevidamente pela SEAZONE após avaliação negativa","m":"Cobrança indevida ou pouco clara","f":null,"dr":null,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/fui-cobrado-indevidamente-pela-seazone-apos-avaliacao-negativa_BXt-x30Y_Dt32LsT/"},{"d":"2026-11-30","a":"Implantação","t":"Fotógrafo da Seazone quebrou prateleira do meu apartamento e não resolvem","m":"Dano durante a implantação","f":23.85131323609087,"dr":70.97522928330633,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/fotografo-da-seazone-quebrou-prateleira-do-meu-apartamento-e-nao-resolvem_negcwb07LXK7vND1/"},{"d":"2026-11-30","a":"Implantação","t":"Meu apartamento foi entregue com a porta rachada e não consigo atendimento humano","m":"Dano durante a implantação","f":18.79755287779702,"dr":237.53989995830588,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/meu-apartamento-foi-entregue-com-a-porta-rachada-e-nao-consigo-atendimento-humano_uQQ8XGD1DjuMSffz/"},{"d":"2026-12-01","a":"Hóspedes","t":"Fui cobrado em duplicidade pelo imóvel reservado e a Seazone sumiu","m":"Cobrança indevida ou pouco clara","f":0.8886225805679957,"dr":0.8886225805679957,"st":"Avaliado","rs":"Sim","n":"10","link":"https://www.reclameaqui.com.br/seazone/fui-cobrado-em-duplicidade-pelo-imovel-reservado-e-a-seazone-sumiu_QHBGGA7d1Byxh3gI/"},{"d":"2026-12-01","a":"Hóspedes","t":"Não recebi o imóvel que comprei e o atendimento é péssimo","m":"Reserva cancelada pela Seazone/anfitrião","f":37.41566935837269,"dr":37.41566935837269,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-o-imovel-que-comprei-e-o-atendimento-e-pessimo_6kBMYPD0vkirldrz/"},{"d":"2026-12-02","a":"Hóspedes","t":"Locação de imóvel sujo e sem atendimento para resolver","m":"Imóvel em más condições (limpeza/manutenção)","f":35.14148250275188,"dr":171.7687152610885,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/locacao-de-imovel-sujo-e-sem-atendimento-para-resolver_jjwF60vX_Pm-FaTA/"},{"d":"2026-12-02","a":"Hóspedes","t":"Não consigo cancelar minha reserva e o prazo está acabando","m":"Política de cancelamento/alteração/reembolso","f":0.6991578416691886,"dr":0.6991578416691886,"st":"Avaliado","rs":"Sim","n":"10","link":"https://www.reclameaqui.com.br/seazone/nao-consigo-cancelar-minha-reserva-e-o-prazo-esta-acabando_yB96Cjdh93pznHDu/"},{"d":"2026-12-03","a":"Proprietário","t":"Contratei a Seazone para administrar meu imóvel e tive uma experiência frustrante","m":"Falha de execução da franquia","f":4.66808775001102,"dr":149.73366950836447,"st":"Avaliado","rs":"Sim","n":"8","link":"https://www.reclameaqui.com.br/seazone/contratei-a-seazone-para-administrar-meu-imovel-e-tive-uma-experiencia-frustrante_S-xEQkd00kHtqJ33/"},{"d":"2026-12-05","a":"Proprietário","t":"Mais de um ano de atraso na entrega do meu apartamento e com avarias","m":"Atraso de obra (SPOT)","f":0.6907207138670816,"dr":7.2681847110721804,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/mais-de-um-ano-de-atraso-na-entrega-do-meu-apartamento-e-com-avarias_buLrQlAfaccS9eXU/"},{"d":"2026-12-06","a":"Hóspedes","t":"Não recebi máquina de lavar e secar anunciadas e a lavanderia é paga","m":"Anúncio diferente do imóvel","f":6.043621844384405,"dr":56.055903099973996,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-maquina-de-lavar-e-secar-anunciadas-e-a-lavanderia-e-paga_d7cWrlWQOopKBrlI/"},{"d":"2026-12-07","a":"Hóspedes","t":"Me deixaram esperando 2 horas e cancelaram minha reserva sem aviso","m":"Reserva cancelada pela Seazone/anfitrião","f":20.068297647237777,"dr":38.59182644724846,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/me-deixaram-esperando-2-horas-e-cancelaram-minha-reserva-sem-aviso_TDB2AG3WVa_Uic6Z/"},{"d":"2026-12-08","a":"Hóspedes","t":"Não recebi a cabana reservada e fui cobrada indevidamente","m":"Reserva cancelada pela Seazone/anfitrião","f":29.10491711113188,"dr":29.10491711113188,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-a-cabana-reservada-e-fui-cobrada-indevidamente_3CB-0dXTShbfncNz/"},{"d":"2026-12-08","a":"Hóspedes","t":"Estou na recepção da hospedagem sem resposta para check-in","m":"Check-in, acesso e informações da estadia","f":0.9022158971760008,"dr":0.9022158971760008,"st":"Avaliado","rs":"Sim","n":"6","link":"http://reclameaqui.com.br/seazone/estou-na-recepcao-da-hospedagem-sem-resposta-para-check-in_CSXnyN5fO5NwxxqS/"},{"d":"2026-12-09","a":"Hóspedes","t":"Meu pacote de viagem com Livelo e Decolar foi cancelado pela Seazone e ninguém resolve","m":"Reserva cancelada pela Seazone/anfitrião","f":6.986697947250472,"dr":6.986697947250472,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/meu-pacote-de-viagem-com-livelo-e-decolar-foi-cancelado-pela-seazone-e-ninguem-resolve_caIf7IZDevHUOyXm/"},{"d":"2026-12-09","a":"Implantação","t":"Paguei o enxoval e a empresa sumiu, quero resolver judicialmente","m":"Imóvel vendido sem franquia apta","f":3.2575203555822374,"dr":30.45758650554551,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/paguei-o-enxoval-e-a-empresa-sumiu-quero-resolver-judicialmente_I72YqXziNpIt4Qeh/"},{"d":"2026-12-09","a":"Hóspedes","t":"Hotels.com e Seazone Apartamento diferente do contratado, piscina interditada, reembolso insuficiente e transtornos durante viagem com gestante de sete meses.","m":"Anúncio diferente do imóvel","f":1.7742936000559064,"dr":null,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/e-seazone-apartamento-diferente-do-contratado-piscina-interditada-reembolso-insuficiente-e-transtornos-durante-viagem-com-gestante-de-sete-meses_sh7RPEbxRXcLqYEx/"},{"d":"2026-12-09","a":"Proprietário","t":"Não consigo contato com a Seazone como proprietária de imóvel","m":"Atendimento sem retorno (SIA/app)","f":2.074326286117236,"dr":24.194945822225677,"st":"Avaliado","rs":"Sim","n":"8","link":"https://www.reclameaqui.com.br/seazone/nao-consigo-contato-com-a-seazone-como-proprietaria-de-imovel_xC5gJUs0t61yZQWw/"},{"d":"2026-12-09","a":"Hóspedes","t":"Não pude usar as piscinas anunciadas e tive problemas de acesso e manutenção na hospedagem","m":"Anúncio diferente do imóvel","f":3.3945423110988404,"dr":25.39612530277835,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-pude-usar-as-piscinas-anunciadas-e-tive-problemas-de-acesso-e-manutencao-na-hospedagem_oriE5OMlu8OOjXTf/"},{"d":"2026-12-09","a":"Hóspedes","t":"Não consigo cadastrar visitantes e recebo cobranças abusivas e sem clareza","m":"Cobrança indevida ou pouco clara","f":2.545269708302286,"dr":6.363844027784135,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-consigo-cadastrar-visitantes-e-recebo-cobrancas-abusivas-e-sem-clareza_O6MWtNqZ-AQMtQAc/"},{"d":"2026-12-11","a":"Proprietário","t":"Não consigo adicionar conta de luz na administração do meu imóvel","m":"Atendimento sem retorno (SIA/app)","f":2.253590808312098,"dr":7.155955436097251,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-consigo-adicionar-conta-de-luz-na-administracao-do-meu-imovel_-kuK2H5qDb8casEj/"},{"d":"2026-12-11","a":"Proprietário","t":"Meu anúncio ficou inativo e a Seazone não resolve","m":"Anúncio fora do ar / receita","f":0.9637703777684106,"dr":69.27576890554693,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/meu-anuncio-ficou-inativo-e-a-seazone-nao-resolve_9MdRqhvcJ1M_fbdL/"},{"d":"2026-12-13","a":"Hóspedes","t":"Seazone nega reembolso de hospedagem após eventos não informados previamente no anúncio","m":"Anúncio diferente do imóvel","f":7.631343244446649,"dr":7.631343244446649,"st":"Avaliado","rs":"Sim","n":"7","link":"https://www.reclameaqui.com.br/seazone/seazone-nega-reembolso-de-hospedagem-apos-eventos-nao-informados-previamente-no-anuncio_D4gJn2kPUU_e49m-/"},{"d":"2026-12-13","a":"Hóspedes","t":"Proibido de hospedar no imóvel que aluguel","m":"Check-in, acesso e informações da estadia","f":8.588096736073494,"dr":8.588096736073494,"st":"Aguardando avaliação","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/proibido-de-hospedar-no-imovel-que-aluguel_a-mahxfvRS2rSd4K/"},{"d":"2026-12-14","a":"Proprietário","t":"Falhas no aplicativo. Falta de suporte ao proprietário","m":"Atendimento sem retorno (SIA/app)","f":3.9644700139098696,"dr":3.9644700139098696,"st":"Em tratativa","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/falhas-no-aplicativo-falta-de-suporte-ao-proprietario_3TpX5iHeUPqS7KO6/"},{"d":"2026-12-14","a":"Hóspedes","t":"Quero cancelar minha reserva no Airbnb pois a Seazone pede dados fora da plataforma","m":"Check-in, acesso e informações da estadia","f":15.467785616649522,"dr":15.467785616649522,"st":"Avaliado","rs":"Não","n":"1","link":"https://www.reclameaqui.com.br/seazone/quero-cancelar-minha-reserva-no-airbnb-pois-a-seazone-pede-dados-fora-da-plataforma_LqG-_h_NxJ8W6MuX/"},{"d":"2026-12-15","a":"Proprietário","t":"Seazone descumpre obrigação contratual, não comunica cancelamento de hospedagem e causa prejuízo ao proprietário","m":"Falha de execução da franquia","f":1.5370932333336935,"dr":null,"st":"Em tratativa","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/seazone-descumpre-obrigacao-contratual-nao-comunica-cancelamento-de-hospedagem-e-causa-prejuizo-ao-proprietario_Op6Wdv1tyZ9VdbCS/"},{"d":"2026-12-15","a":"Implantação","t":"A empresa Seazone me fez gastar R400,00 e se nega a devolver meu dinheiro","m":"Imóvel vendido sem franquia apta","f":0.1337057555384106,"dr":null,"st":"Em tratativa","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/a-empresa-seazone-me-fez-gastar-r40000-e-se-nega-a-devolver-meu-dinheiro_HOf0sisIvIGbNafe/"},{"d":"2026-12-15","a":"Hóspedes","t":"Não pude me hospedar e solicito reembolso total das diárias e despesas extras","m":"Check-in, acesso e informações da estadia","f":null,"dr":null,"st":"Em tratativa","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-pude-me-hospedar-e-solicito-reembolso-total-das-diarias-e-despesas-extras__zWGyoqHWOhRX5t2/"},{"d":"2026-12-15","a":"Hóspedes","t":"Não recebi as informações do imóvel que reservei em Florianópolis","m":"Check-in, acesso e informações da estadia","f":14.383624958329731,"dr":15.123866230580543,"st":"Em tratativa","rs":"","n":"","link":"https://www.reclameaqui.com.br/seazone/nao-recebi-as-informacoes-do-imovel-que-reservei-em-florianopolis_zofLAG_xklDAJ34R/"},{"d":"2026-12-15","a":"Proprietário","t":"Anfitriões não prestam serviço pago e demoram a responder","m":"Falha de execução da franquia","f":14.682260188857715,"dr":null,"st":"Em tratativa","rs":"","n":"","link":""}],"months":[{"m":"2025-03","Hóspedes":7,"Proprietário":2,"Implantação":0,"Outros":0},{"m":"2025-04","Hóspedes":6,"Proprietário":2,"Implantação":0,"Outros":0},{"m":"2025-05","Hóspedes":4,"Proprietário":0,"Implantação":0,"Outros":0},{"m":"2025-06","Hóspedes":6,"Proprietário":0,"Implantação":0,"Outros":0},{"m":"2025-07","Hóspedes":8,"Proprietário":2,"Implantação":0,"Outros":0},{"m":"2025-08","Hóspedes":9,"Proprietário":2,"Implantação":0,"Outros":0},{"m":"2025-09","Hóspedes":12,"Proprietário":1,"Implantação":0,"Outros":0},{"m":"2025-10","Hóspedes":11,"Proprietário":2,"Implantação":0,"Outros":2},{"m":"2025-11","Hóspedes":10,"Proprietário":0,"Implantação":0,"Outros":0},{"m":"2025-12","Hóspedes":20,"Proprietário":2,"Implantação":0,"Outros":0},{"m":"2026-01","Hóspedes":20,"Proprietário":1,"Implantação":0,"Outros":0},{"m":"2026-02","Hóspedes":10,"Proprietário":1,"Implantação":0,"Outros":0},{"m":"2026-03","Hóspedes":18,"Proprietário":6,"Implantação":0,"Outros":1},{"m":"2026-04","Hóspedes":10,"Proprietário":8,"Implantação":0,"Outros":0},{"m":"2026-05","Hóspedes":8,"Proprietário":6,"Implantação":0,"Outros":0},{"m":"2026-06","Hóspedes":2,"Proprietário":4,"Implantação":0,"Outros":0},{"m":"2026-07","Hóspedes":12,"Proprietário":3,"Implantação":1,"Outros":0},{"m":"2026-08","Hóspedes":5,"Proprietário":1,"Implantação":0,"Outros":1},{"m":"2026-09","Hóspedes":11,"Proprietário":2,"Implantação":0,"Outros":0},{"m":"2026-10","Hóspedes":6,"Proprietário":5,"Implantação":1,"Outros":0},{"m":"2026-11","Hóspedes":15,"Proprietário":8,"Implantação":4,"Outros":1},{"m":"2026-12","Hóspedes":17,"Proprietário":8,"Implantação":2,"Outros":0}]};</script>
+<script>
+const D=window.__DATA__;
+const AREAS=[{k:'Hóspedes',c:'var(--s-hosp)'},{k:'Proprietário',c:'var(--s-prop)',label:'Proprietários'},{k:'Implantação',c:'var(--s-impl)'},{k:'Outros',c:'var(--s-out)'}];
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tip=document.getElementById('tip');
+function hover(node,html){
+  node.addEventListener('mousemove',ev=>{tip.innerHTML=html;tip.hidden=false;tip.style.left=Math.min(ev.clientX+14,innerWidth-270)+'px';tip.style.top=(ev.clientY+14)+'px'});
+  node.addEventListener('mouseleave',()=>{tip.hidden=true});
+}
+const fmtH=h=>h==null?'—':(h<1?Math.round(h*60)+' min':h<48?h.toFixed(h<10?1:0).replace('.',',')+'h':(h/24).toFixed(1).replace('.',',')+' d');
+
+// volume por setor
+(function(){
+  const rows=D.rows,cnt=(a,m)=>rows.filter(r=>(a==='Outros'?r.a==='Sem área':r.a===a)&&r.d.slice(0,7)===m).length;
+  const prevSO={'Hóspedes':17,'Proprietário':7,'Implantação':1,'Outros':0},prevY={'Hóspedes':30,'Proprietário':2,'Implantação':0,'Outros':0};
+  const tb=document.getElementById('t-vol');let tot=[0,0,0,0,0];const N=rows.length;
+  AREAS.forEach(A=>{const n=cnt(A.k,'2026-11'),d=cnt(A.k,'2026-12'),t=n+d;tot=[tot[0]+n,tot[1]+d,tot[2]+t,tot[3]+prevSO[A.k],tot[4]+prevY[A.k]];
+    tb.insertAdjacentHTML('beforeend',`<tr><td><span class="dot" style="background:${A.c}"></span>${A.label||A.k}</td><td class="n">${n}</td><td class="n">${d}</td><td class="n"><b>${t}</b></td><td class="n">${Math.round(100*t/N)}%</td><td class="n">${prevSO[A.k]}</td><td class="n">${prevY[A.k]}</td></tr>`)});
+  tb.insertAdjacentHTML('beforeend',`<tr class="tot"><td>Total</td><td class="n">${tot[0]}</td><td class="n">${tot[1]}</td><td class="n">${tot[2]}</td><td class="n">100%</td><td class="n">${tot[3]}</td><td class="n">${tot[4]}</td></tr>`);
+})();
+
+// barras mensais empilhadas
+(function(){
+  const M=D.months,W=980,H=300,pl=34,pr=8,pt=14,pb=46,max=30;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`});
+  const bw=(W-pl-pr)/M.length,y=v=>pt+(H-pt-pb)*(1-v/max);
+  [0,10,20,30].forEach(v=>{el('line',{x1:pl,x2:W-pr,y1:y(v),y2:y(v),stroke:'var(--border)','stroke-width':1},svg);el('text',{x:pl-6,y:y(v)+4,'text-anchor':'end'},svg).textContent=v});
+  const mn=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  M.forEach((m,i)=>{
+    let acc=0;const x=pl+i*bw+bw*0.18,w=bw*0.64,tot=AREAS.reduce((s,A)=>s+m[A.k],0),hl=m.m>='2026-11';
+    AREAS.forEach(A=>{const v=m[A.k];if(!v)return;const y0=y(acc),y1=y(acc+v);
+      el('rect',{x,y:y1+1,width:w,height:Math.max(0,y0-y1-2),fill:A.c,rx:2,opacity:hl?1:.45},svg);acc+=v});
+    el('text',{x:x+w/2,y:y(tot)-5,'text-anchor':'middle',class:'num'},svg).textContent=tot;
+    const [yy,mm]=m.m.split('-');
+    el('text',{x:x+w/2,y:H-pb+16,'text-anchor':'middle'},svg).textContent=mn[+mm-1];
+    if(mm==='01'||i===0)el('text',{x:x+w/2,y:H-pb+32,'text-anchor':'middle'},svg).textContent=yy;
+    const hit=el('rect',{x:pl+i*bw,y:pt,width:bw,height:H-pt-pb,fill:'transparent'},svg);
+    hover(hit,`<b>${mn[+mm-1]}/${yy}${m.m==='2026-12'?' (até 16/12)':''}</b><br>`+AREAS.map(A=>`${A.label||A.k}: ${m[A.k]}`).join('<br>')+`<br>Total: ${tot}`);
+  });
+  document.getElementById('c-month').appendChild(svg);
+  document.getElementById('lg-month').innerHTML=AREAS.map(A=>`<span><i style="background:${A.c}"></i>${A.label||A.k}</span>`).join('')+'<span>nov–dez/26 em cor cheia</span>';
+})();
+
+// etapas (medianas em horas; set–out, publicação e msgs: medição no Slack)
+const ST=[
+  {a:'Hóspedes',c:'var(--s-hosp)',f:7.6,dr:15.3,g:0.6,fSO:18.4,drSO:65.5,p48:'77% (17/22)',mx:172,msg:8.2},
+  {a:'Proprietários',c:'var(--s-prop)',f:4.3,dr:38.0,g:15.2,fSO:7.7,drSO:56.1,p48:'58% (7/12)',mx:167,msg:15.4},
+  {a:'Implantação',c:'var(--s-impl)',f:2.9,dr:91.3,g:0.9,fSO:63.2,drSO:296.8,p48:'25% (1/4)',mx:238,msg:16.7},
+  {a:'Todas',c:'var(--foreground)',f:6.5,dr:30.5,g:0.9,fSO:16.3,drSO:68.2,p48:'64% (25/39)',mx:238,msg:11.3},
+];
+(function(){
+  const W=980,rh=46,pl=120,pr=60,pt=10,H=pt+ST.length*rh+30,max=96;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`}),x=v=>pl+(W-pl-pr)*Math.min(v,max)/max;
+  [0,24,48,72,96].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:pt,y2:H-24,stroke:'var(--border)'},svg);el('text',{x:x(v),y:H-8,'text-anchor':'middle'},svg).textContent=v+'h'});
+  ST.forEach((s,i)=>{const yy=pt+i*rh+10,h=22;
+    const lb=el('text',{x:pl-10,y:yy+15,'text-anchor':'end'},svg);lb.textContent=s.a;if(s.a==='Todas')lb.setAttribute('font-weight','700');
+    const segs=[[0,s.f,'var(--st-1)','Chegou → 1ª mensagem da área'],[s.f,s.dr,'var(--st-2)','1ª mensagem → resposta pronta'],[s.dr,s.dr+s.g,'var(--st-3)','Resposta pronta → publicada']];
+    segs.forEach(([a,b,c,n])=>{const r=el('rect',{x:x(a)+1,y:yy,width:Math.max(2,x(b)-x(a)-2),height:h,fill:c,rx:2},svg);hover(r,`<b>${s.a}</b><br>${n}: ${fmtH(b-a)}`)});
+    el('text',{x:x(s.dr+s.g)+6,y:yy+15,class:'num'},svg).textContent=fmtH(s.dr+s.g);
+  });
+  document.getElementById('c-stage').appendChild(svg);
+  document.getElementById('t-tempo').innerHTML=ST.map(s=>`<tr${s.a==='Todas'?' class="tot"':''}><td><span class="dot" style="background:${s.c}"></span>${s.a}</td><td class="n">${fmtH(s.fSO)}</td><td class="n">${fmtH(s.f)}</td><td class="n">${fmtH(s.drSO)}</td><td class="n">${fmtH(s.dr)}</td><td class="n">${fmtH(s.g)}</td><td class="n">${s.p48}</td><td class="n">${fmtH(s.mx)}</td><td class="n">${String(s.msg).replace('.',',')}</td></tr>`).join('');
+})();
+
+// motivos por setor (calculado dos 55 registros)
+(function(){
+  const box=document.getElementById('c-mot');
+  [['Hóspedes','var(--s-hosp)','Hóspedes'],['Proprietário','var(--s-prop)','Proprietários'],['Implantação','var(--s-impl)','Implantação']].forEach(([a,c,lbl])=>{
+    const rs=D.rows.filter(r=>r.a===a),cnt={};rs.forEach(r=>cnt[r.m]=(cnt[r.m]||0)+1);
+    const it=Object.entries(cnt).sort((p,q)=>q[1]-p[1]),mx=it[0][1];
+    const p=document.createElement('div');p.className='card';p.style.display='grid';p.style.gap='10px';
+    p.innerHTML=`<h3><span class="dot" style="background:${c}"></span>${lbl} · ${rs.length}</h3>`+it.map(([m,n])=>`<div style="display:grid;gap:4px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${m}</span><span style="font-variant-numeric:tabular-nums;white-space:nowrap">${n} · ${Math.round(100*n/rs.length)}%</span></div><div style="height:8px;background:var(--muted);border-radius:var(--radius-full)"><div style="height:8px;width:${100*n/mx}%;background:${c};border-radius:var(--radius-full)"></div></div></div>`).join('');
+    box.appendChild(p);
+  });
+})();
+
+// resolução
+(function(){
+  const R=[['jul–dez/2025',81,79,57,74,56,'6,0'],['jan–jun/2026',95,93,61,59,46,'4,9'],['jul–ago/2026',23,21,10,60,50,'4,6'],['set–out/2026',25,25,16,62,38,'4,9'],['nov–dez/2026',55,49,17,65,47,'5,5']];
+  document.getElementById('t-res').innerHTML=R.map(r=>`<tr${r[0].startsWith('nov')?' class="tot"':''}><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]} (${Math.round(100*r[2]/r[1])}%)</td><td class="n">${r[3]}</td><td class="n">${r[4]}%</td><td class="n">${r[5]}%</td><td class="n">${r[6]}</td></tr>`).join('');
+  const A=[['Hóspedes','var(--s-hosp)',32,30,12,'58% (7/12)','5,6'],['Proprietários','var(--s-prop)',16,13,4,'75% (3/4)','5,8'],['Implantação','var(--s-impl)',6,5,1,'100% (1/1)','4,0'],['Outros','var(--s-out)',1,1,0,'—','—']];
+  const t=A.reduce((s,r)=>[s[0]+r[2],s[1]+r[3],s[2]+r[4]],[0,0,0]);
+  document.getElementById('t-res-area').innerHTML=A.map(r=>`<tr><td><span class="dot" style="background:${r[1]}"></span>${r[0]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td><td class="n">${r[6]}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td class="n">${t[0]}</td><td class="n">${t[1]}</td><td class="n">${t[2]}</td><td class="n">65% (11/17)</td><td class="n">5,5</td></tr>`;
+})();
+
+// lista completa com filtro
+(function(){
+  const tb=document.getElementById('t-list'),flt=document.getElementById('flt');
+  const opts=[['Todas',null],['Hóspedes','Hóspedes'],['Proprietários','Proprietário'],['Implantação','Implantação'],['Outros','Sem área']];
+  const col={'Hóspedes':'var(--s-hosp)','Proprietário':'var(--s-prop)','Implantação':'var(--s-impl)','Sem área':'var(--s-out)'};
+  const pill=r=>({'Avaliado':'<span class="pill good">Avaliado</span>','Réplica':'<span class="pill warn">Réplica</span>','Em tratativa':'<span class="pill warn">Em tratativa</span>','Desativada':'<span class="pill">Desativada</span>'}[r.st]||'<span class="pill">Aguardando avaliação</span>');
+  const rv=r=>r.rs==='Sim'?'<span class="pill good">Sim</span>':r.rs==='Não'?'<span class="pill bad">Não</span>':'—';
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render(f){tb.innerHTML=D.rows.filter(r=>!f||r.a===f).map(r=>`<tr><td class="n">${r.d.slice(8)}/${r.d.slice(5,7)}</td><td style="white-space:nowrap"><span class="dot" style="background:${col[r.a]}"></span>${r.a==='Sem área'?'Outros':r.a}</td><td style="min-width:240px">${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}</td><td style="min-width:180px">${esc(r.m)}</td><td class="n">${fmtH(r.f)}</td><td class="n">${fmtH(r.dr)}</td><td>${pill(r)}</td><td>${rv(r)}</td><td class="n">${r.n||'—'}</td></tr>`).join('')}
+  let cur=null;try{cur=localStorage.getItem('ra-flt')||null}catch(e){}
+  opts.forEach(([l,v])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',String(v===cur));
+    b.onclick=()=>{cur=v;flt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render(v);try{localStorage.setItem('ra-flt',v||'')}catch(e){}};flt.appendChild(b)});
+  render(cur);
+})();
+
+// atalhos do topo: marca a seção em vista
+(function(){
+  const links=Array.from(document.querySelectorAll('.jump a'));
+  const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)).closest('section'));
+  let tick=false;
+  function mark(){
+    tick=false;let cur=-1;
+    secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*0.4)cur=i});
+    links.forEach((a,i)=>{a.classList.toggle('on',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  }
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(mark)}},{passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>
